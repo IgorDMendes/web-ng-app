@@ -1,0 +1,27 @@
+<div class="d-flex flex-column min-vh-100">
+    <app-header/>
+    <main class="flex-fill">
+        <div class="container">
+            <h1 class="my-5 text-center">Novo Carro</h1>
+            <form #form="ngForm" (ngSubmit)="Cadastrar();">
+                <div class="row mb-3">
+                    <label for="nome" class="col-sm-2 col-form-label">Nome:</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control-sm w-50" id="nome" maxlength="100" required [(ngModel)]="this.carro.Nome" name="nome" ><span class="text-danger"> *</span>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="valor" class="col-sm-2 col-form-label">Valor:</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control-sm" id="valor" required [(ngModel)]="this.carro.Valor" name="valor"><span class="text-danger"> *</span>
+                    </div>
+                </div>
+                <div class="text-center mb-3">
+                    <button type="button" class="btn btn-secondary me-3" (click)="RedirecionarParaListar();">Voltar</button>
+                    <button class="btn btn-dark" [disabled]="form.invalid" >Cadastrar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <app-footer />
+</div>

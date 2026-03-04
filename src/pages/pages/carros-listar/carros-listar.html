@@ -1,0 +1,24 @@
+<div class="d-flex flex-column min-vh-100">
+    <app-header />
+    <main class="flex-fill">
+        <div class="container">
+            <h1 class="text-center my-3">Lista de Carros</h1>
+            <form class="row align-items-center justify-content-center mt-4">
+                <div class="col-auto">
+                    <label for="id" class="me-1">Id:</label>
+                    <input type="number" id="id" [(ngModel)]="Id" name="id">
+                </div>
+                <div class="col-auto">
+                    <label for="nome" class="me-1">Nome:</label>
+                    <input type="text" id="nome" [(ngModel)]="Nome" name="nome">
+                </div>
+                <div class="col-auto">
+                    <button type="button" class="btn btn-dark me-3" (click)="Pesquisar()">Pesquisar</button>
+                    <button type="button" class="btn btn-secondary" (click)="RedirecionarParaNovo();">Novo</button>
+                </div>
+            </form>
+            <app-table [carro]="this.listaCarros"></app-table>
+        </div>
+    </main>
+    <app-footer />
+</div>

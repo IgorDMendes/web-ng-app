@@ -1,0 +1,115 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="card p-5 shadow" style="width: 650px; max-width: 95%;">
+    <h3 class="text-center mb-4">Cadastro de Cliente</h3>
+    <form (ngSubmit)="Registrar()" #form="ngForm">
+      <div class="row mb-3">
+        <label for="nome" class="col-sm-3 col-form-label">Nome</label>
+        <div class="col-sm-9">
+          <input
+            type="text"
+            class="form-control"
+            id="nome"
+            name="nome"
+            required
+            [(ngModel)]="usuario.Nome"
+            #nome="ngModel"
+            placeholder="Digite seu nome completo"
+            [class.is-invalid]="nome.invalid && nome.touched">
+          <div class="invalid-feedback" *ngIf="nome.invalid && nome.touched">
+            Nome é obrigatório
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label for="email" class="col-sm-3 col-form-label">Email</label>
+        <div class="col-sm-9">
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            required
+            email
+            [(ngModel)]="usuario.Email"
+            #email="ngModel"
+            (blur)="VerificarEmailExistente()"
+            placeholder="Digite seu email"
+            [class.is-invalid]="(email.invalid && email.touched) || emailJaExiste">
+          
+          <div class="invalid-feedback" *ngIf="email.invalid && email.touched && !emailJaExiste">
+            <span *ngIf="email.errors?.['required']">Email é obrigatório</span>
+            <span *ngIf="email.errors?.['email']">Email inválido</span>
+          </div>
+          
+          <div class="invalid-feedback d-block" *ngIf="emailJaExiste">
+            Este email já está cadastrado no sistema
+          </div>
+          
+          <div class="text-muted small mt-1" *ngIf="verificandoEmail">
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Verificando email...
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label for="senha" class="col-sm-3 col-form-label">Senha</label>
+        <div class="col-sm-9">
+          <input
+            type="password"
+            class="form-control"
+            id="senha"
+            name="senha"
+            required
+            minlength="6"
+            [(ngModel)]="usuario.Senha"
+            #senha="ngModel"
+            placeholder="Digite sua senha"
+            [class.is-invalid]="senha.invalid && senha.touched">
+          <div class="invalid-feedback" *ngIf="senha.invalid && senha.touched">
+            <span *ngIf="senha.errors?.['required']">Senha é obrigatória</span>
+            <span *ngIf="senha.errors?.['minlength']">Senha deve ter no mínimo 6 caracteres</span>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-4">
+        <label for="confirmarSenha" class="col-sm-3 col-form-label">Confirmar</label>
+        <div class="col-sm-9">
+          <input
+            type="password"
+            class="form-control"
+            id="confirmarSenha"
+            name="confirmarSenha"
+            required
+            [(ngModel)]="usuario.ConfirmarSenha"
+            #confirmarSenha="ngModel"
+            placeholder="Confirme sua senha"
+            [class.is-invalid]="(confirmarSenha.touched && usuario.Senha !== usuario.ConfirmarSenha) || (confirmarSenha.invalid && confirmarSenha.touched)">
+          <div class="invalid-feedback" *ngIf="confirmarSenha.touched && usuario.Senha !== usuario.ConfirmarSenha">
+            As senhas não coincidem
+          </div>
+        </div>
+      </div>
+      <div class="text-center">
+        <button
+          type="submit"
+          class="btn btn-dark w-50"
+          [disabled]="form.invalid || usuario.Senha !== usuario.ConfirmarSenha || emailJaExiste || verificandoEmail">
+          <span *ngIf="!carregando">Registrar</span>
+          <span *ngIf="carregando">
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Registrando...
+          </span>
+        </button>
+        <div class="mt-3">
+          <button
+            type="button"
+            class="btn btn-link"
+            (click)="RedirecionarParaLogin()">
+            Já tem conta? Fazer login
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<app-footer></app-footer>
